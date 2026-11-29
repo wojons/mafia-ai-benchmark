@@ -1,0 +1,12 @@
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- benchmark --server http://127.0.0.1:3099
+
+🏁 Mafia AI Benchmark Suite
+
+📡 Fetching benchmark report from http://127.0.0.1:3099/api/v1/benchmark/report...
+
+❌ Cannot connect to server at http://127.0.0.1:3099
+   Make sure the server is running: pnpm run dev --filter=@mafia/server
+/home/kara/wojons/mafia-ai-benchmark/apps/cli:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @mafia/cli@1.4.0 dev: `tsx src/index.ts -- benchmark --server http://127.0.0.1:3099`
+Exit status 1

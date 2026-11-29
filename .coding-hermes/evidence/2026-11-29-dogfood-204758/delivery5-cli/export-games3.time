@@ -1,0 +1,4 @@
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- benchmark export --games 3 --format csv --server http://127.0.0.1:3004
+📡 Fetching export from http://127.0.0.1:3004/api/v1/benchmark/export?format=csv&games=3...
+wall=3.98 user=1.02 sys=0.22 maxrss_kb=139312
