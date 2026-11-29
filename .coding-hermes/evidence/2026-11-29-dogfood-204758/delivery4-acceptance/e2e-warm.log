@@ -1,0 +1,400 @@
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4d ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 836ms using pnpm v11.13.1
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4d ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 783ms using pnpm v11.13.1
+$ turbo run build
+
+   • Packages in scope: @mafia/cli, @mafia/server, @mafia/shared, @mafia/web
+   • Running build in 4 packages
+   • Remote caching disabled
+
+@mafia/shared:build: cache hit, replaying logs f9c860b7181b094c
+@mafia/shared:build: [WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+@mafia/shared:build: $ tsc -b
+@mafia/web:build: cache hit, replaying logs 65c32c73081a2c1f
+@mafia/web:build: [WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+@mafia/web:build: $ tsc && vite build
+@mafia/web:build: [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+@mafia/web:build: transforming...
+@mafia/web:build: [32m✓[39m 962 modules transformed.
+@mafia/web:build: rendering chunks...
+@mafia/web:build: computing gzip size...
+@mafia/web:build: [2mdist/[22m[32mindex.html                    [39m[1m[2m  0.74 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[35mindex-CzYFuRBY.css     [39m[1m[2m 27.05 kB[22m[1m[22m[2m │ gzip:   5.22 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mindex-DmLQGkaD.js      [39m[1m[2m102.12 kB[22m[1m[22m[2m │ gzip:  29.06 kB[22m[2m │ map:   374.55 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mchart-B5YqfUmr.js      [39m[1m[2m177.10 kB[22m[1m[22m[2m │ gzip:  62.20 kB[22m[2m │ map:   836.93 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mreact-QuSbZ2oj.js      [39m[1m[2m180.57 kB[22m[1m[22m[2m │ gzip:  59.37 kB[22m[2m │ map:   794.03 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mThreeDViz-Cf-f1upM.js  [39m[1m[2m919.44 kB[22m[1m[22m[2m │ gzip: 254.13 kB[22m[2m │ map: 3,103.84 kB[22m
+@mafia/web:build: [32m✓ built in 5.88s[39m
+@mafia/cli:build: cache hit, replaying logs 4c2b57fa585c4a4a
+@mafia/cli:build: [WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+@mafia/cli:build: $ tsc
+@mafia/server:build: cache hit, replaying logs 31070b799545e6f0
+@mafia/server:build: [WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+@mafia/server:build: $ tsc && node scripts/copy-legacy-services.mjs
+@mafia/server:build: [copy-legacy-services] dist/services/legacy-bridge.js
+@mafia/server:build: [copy-legacy-services] dist/services/legacy-usage-collector.js
+@mafia/server:build: [copy-legacy-services] dist/services/server-game-engine.js
+
+ Tasks:    4 successful, 4 total
+Cached:    4 cached, 4 total
+  Time:    16ms >>> FULL TURBO
+
+Mafia AI Benchmark Server
+✅ Database schema initialized successfully
+✅ Legacy game adapter initialized
+Game lifecycle reconciliation: 0 retired, 0 live, 0 recent, 0 inspected
+Benchmark run reconciliation: 0 recovered, 0 left active, 0 inspected
+League run reconciliation: 0 recovered, 0 left active, 0 inspected
+LLM usage seeded into metrics: 1 token_usage rows -> 0 series, $0.000000 spend, 0 prompt tokens, 0 completion tokens
+game counters seeded into metrics: 1/1 terminal games -> 1 series (1 ended, 0 cancelled, 0 degenerate), mafia_game_active=0
+✅ Legacy game adapter initialized
+✅ WebSocket server initialized
+(node:435707) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/kara/.hermes/cache/scratch/mafia-dogfood-20261129/d4/repo/apps/server/dist/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/kara/.hermes/cache/scratch/mafia-dogfood-20261129/d4/repo/apps/server/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+HTTP Server running on port 3099
+POST /api/v1/benchmark    - Run benchmark
+GET /health - 200 (4ms)
+GET /health - 200 (1ms)
+[LegacyAdapter] Starting legacy game 4d5cde1f-5cf6-4741-b196-b6533a27f46b with args: [
+  '--players',
+  '5',
+  '--game-id',
+  '4d5cde1f-5cf6-4741-b196-b6533a27f46b'
+]
+POST /api/v1/games - 201 (14ms)
+GET /api/v1/games - 200 (2ms)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: ◇ injected env (0) from .env
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Legacy bridge starting
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🎮 Starting Mafia Game v5
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: ======================================================================
+📋 Game Configuration:
+   - Max Context: 100000 characters
+   - Max Retries: 3
+   - Persona Temperature: 1
+   - Multi-Role Mode: DISABLED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: - Database: DISABLED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🎮 Statistics tracking enabled
+🎮 Cost tracking enabled
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🎮 Event replay enabled
+🎮 Game ID: game-1795991013105-jgtxkc1x
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 No seeds provided - LLM will choose freely
+🔒 Generating personas...
+  [1/5] Seed: LLM choosing freely
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [2/5] Seed: LLM choosing freely
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [3/5] Seed: LLM choosing freely
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [4/5] Seed: LLM choosing freely
+  [5/5] Seed: LLM choosing freely
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 Assigning roles to personas...
+  🎭 MODE: Single Role
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 😈 Morgan 97 -> MAFIA
+  👱 Taylor 41 -> VILLAGER
+  💉 Taylor 71 -> DOCTOR
+  👱 Morgan 89 -> VILLAGER
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👮 Alex 92 -> SHERIFF
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 Game ID: 89ba9998-bba9-4ab9-49bb-aba9a8999b98
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 CHARACTERS (Secret Role Assignments):
+------------------------------------------------------------
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 😈 Morgan 97 (Survivor)
+      Role: MAFIA [MAFIA TEAM]
+      Seed: Generated
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: Traits: Resourceful, Cautious, Adaptable, Resilient
+      Communication: Authoritative
+      Flaw: Naive
+
+  👱 Taylor 41 (Defender)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: Role: VILLAGER
+      Seed: Generated
+      Traits: Protective, Loyal, Courageous
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: Communication: Casual
+      Flaw: Naive
+
+  💉 Taylor 71 (Leader)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: Role: DOCTOR
+      Seed: Generated
+      Traits: Charismatic, Strategic, Decisive
+      Communication: Formal
+      Flaw: Obsessive
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👱 Morgan 89 (Leader)
+      Role: VILLAGER
+      Seed: Generated
+      Traits: Charismatic, Strategic, Decisive, Confident
+      Communication: Diplomatic
+      Flaw: Obsessive
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👮 Alex 92 (Diplomat)
+      Role: SHERIFF
+      Seed: Generated
+      Traits: Charming, Cunning, Persuasive
+      Communication: Diplomatic
+      Flaw: Cynical
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🎮 Initializing evidence managers...
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🎮 Evidence managers initialized for all players
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🏆 WIN CONDITION CHECK (Start of Night):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: Mafia: 1, Town: 4
+
+======================================================================
+🌙 NIGHT 1 - Round 1
+======================================================================
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 😈 STEP 1: MAFIA TEAM CHAT
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: --------------------------------------------------
+🔒 Mafia members: Morgan 97
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [Mafia Chat 1/6] Morgan 97:
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] I need to discuss strategy.
+  📢 SAYS:  "I think we should target someone suspicious."
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [Mafia Chat 2/6] Morgan 97:
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] I need to discuss strategy.
+  📢 SAYS:  ""
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #1: STATE_CHANGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #2: PHASE_CHANGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #3: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #4: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #5: MESSAGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #6: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #7: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 😈 MAFIA CONSENSUS PHASE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: --------------------------------------------------
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [STRATEGIC AI] Target Priorities for Mafia Kill:
+  1. Alex 92 (SHERIFF) - Score: 98
+  2. Taylor 71 (DOCTOR) - Score: 76
+  3. Morgan 89 (VILLAGER) - Score: 14
+  4. Taylor 41 (VILLAGER) - Score: 11
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: Morgan 97 initially votes to kill: Taylor 41
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 📊 Current votes: Taylor 41: 1 vote(s)
+✅ Consensus reached! Mafia united behind Taylor 41
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 💀 MAFIA CONSENSUS: Kill Taylor 41 (1/1 votes)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 💉 STEP 2: DOCTOR ACTION
+--------------------------------------------------
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [STRATEGIC AI] Protection Priorities for Doctor:
+  1. Alex 92 - Score: 103
+  2. Morgan 97 - Score: 3
+  3. Taylor 71  (SELF)- Score: 3
+  4. Taylor 41 - Score: 0
+  5. Morgan 89 - Score: 0
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 💉 Taylor 71 (DOCTOR):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] I'll protect Morgan 97.
+  📢 SAYS:  "I'll be protecting someone tonight."
+  🛡️ PROTECTS: Morgan 97
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👮 STEP 3: SHERIFF INVESTIGATION
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: --------------------------------------------------
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [STRATEGIC AI] Investigation Priorities for Sheriff:
+  1. Morgan 89 (VILLAGER) - Score: 34
+  2. Taylor 71 (DOCTOR) - Score: 32
+  3. Taylor 41 (VILLAGER) - Score: 30
+  4. Morgan 97 (MAFIA) - Score: 28
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👮 Alex 92 (SHERIFF):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] I'll investigate Morgan 97.
+  📢 SAYS:  "I'm investigating someone tonight."
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👮 🔍 INVESTIGATES: Morgan 97 -> MAFIA
+
+🔫 STEP 4: VIGILANTE ACTION
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: --------------------------------------------------
+🌙 STEP 5: NIGHT RESOLUTION
+--------------------------------------------------
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 💀 MAFIA KILLED: 👱 Taylor 41 (VILLAGER)
+
+📰 MORNING REPORT:
+  Deaths: Taylor 41 (VILLAGER)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🗜️  [COMPRESSION] Compressing context before day phase...
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: ✅ [COMPRESSION] Reduced context by 0.0% (2 → 2 chars)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: ======================================================================
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: ☀️ DAY 1 - Discussion & Voting
+======================================================================
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 👥 Alive (4): 😈Morgan 97, 💉Taylor 71, 👱Morgan 89, 👮Alex 92
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 💀 Dead (1): 👱Taylor 41
+
+💬 STEP 1: DISCUSSION PHASE
+--------------------------------------------------
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [1/8] 👮 Alex 92 (SHERIFF):
+  🔒 THINK: [Private] Thinking about the game.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 📢 SAYS:  "I think we should discuss who to vote for."
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [2/8] 👮 Alex 92 (SHERIFF):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  ""
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #8: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #9: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #10: ACTION
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #11: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #12: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #13: ACTION
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #14: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #15: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #16: ACTION
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #17: REVEAL
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #18: PHASE_CHANGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #19: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #20: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #21: MESSAGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #22: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #23: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [3/8] 👱 Morgan 89 (VILLAGER):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  "I think we should discuss who to vote for."
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [4/8] 😈 Morgan 97 (MAFIA):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  "I think we should discuss who to vote for."
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #24: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #25: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #26: MESSAGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #27: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #28: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #29: MESSAGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [5/8] 😈 Morgan 97 (MAFIA):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  ""
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [6/8] 💉 Taylor 71 (DOCTOR):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  ""
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #30: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #31: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #32: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #33: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [7/8] 👱 Morgan 89 (VILLAGER):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  ""
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: [8/8] 💉 Taylor 71 (DOCTOR):
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 🔒 THINK: [Private] Thinking about the game.
+  📢 SAYS:  ""
+[ModelMetadata] Cached 4278 models from API
+GET /api/v1/models - 200 (596ms)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #34: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #35: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #36: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #37: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #38: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #39: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #40: VOTE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #41: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #42: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #43: VOTE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #44: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #45: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #46: VOTE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #47: AGENT_THINK_STARTED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #48: AGENT_THINK_COMPLETED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #49: VOTE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #50: PLAYER_LYNCHED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #51: STATE_CHANGE
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Event #52: ROLES_ASSIGNED
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION DEFERRED: player p17959910131060 (MAFIA) has no config-named model — row persists only when the done-message usage names it (MAF-INIT-001: unattributed player rows are forbidden).
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION DEFERRED: player p17959910131061 (VILLAGER) has no config-named model — row persists only when the done-message usage names it (MAF-INIT-001: unattributed player rows are forbidden).
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION DEFERRED: player p17959910131062 (DOCTOR) has no config-named model — row persists only when the done-message usage names it (MAF-INIT-001: unattributed player rows are forbidden).
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION DEFERRED: player p17959910131063 (VILLAGER) has no config-named model — row persists only when the done-message usage names it (MAF-INIT-001: unattributed player rows are forbidden).
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION DEFERRED: player p17959910131064 (SHERIFF) has no config-named model — row persists only when the done-message usage names it (MAF-INIT-001: unattributed player rows are forbidden).
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Persisted 0 player row(s) from ROLES_ASSIGNED, deferred 5 unattributed (MAF-INIT-001)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Game completed. Winner: TOWN. Total events: 51
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] MOCK GAME FLAGGED: zero real tokens across 1 per-model + 0 per-player usage row(s) — every provider call fell back to canned mock (DF-MAFIA-AI-BENCHMARK-12); excluded from win stats.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION REFUSED (MAF-INIT-001): player p17959910131060 (MAFIA) has no provider/model in the request config and none in the engine usage — players row NOT persisted; the game stays unattributed rather than carrying invented attribution.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION REFUSED (MAF-INIT-001): player p17959910131061 (VILLAGER) has no provider/model in the request config and none in the engine usage — players row NOT persisted; the game stays unattributed rather than carrying invented attribution.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION REFUSED (MAF-INIT-001): player p17959910131062 (DOCTOR) has no provider/model in the request config and none in the engine usage — players row NOT persisted; the game stays unattributed rather than carrying invented attribution.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION REFUSED (MAF-INIT-001): player p17959910131063 (VILLAGER) has no provider/model in the request config and none in the engine usage — players row NOT persisted; the game stays unattributed rather than carrying invented attribution.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] ATTRIBUTION REFUSED (MAF-INIT-001): player p17959910131064 (SHERIFF) has no provider/model in the request config and none in the engine usage — players row NOT persisted; the game stays unattributed rather than carrying invented attribution.
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Database updated: winner=TOWN, duration=617ms
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] Persisted 1 usage aggregate(s) (tokens=0, cost=0.000000)
+[LegacyAdapter:4d5cde1f-5cf6-4741-b196-b6533a27f46b] stderr: 💤 Discussion ended (8 messages)
+
+🗳️ STEP 2: VOTING PHASE
+--------------------------------------------------
+Morgan 97 -> VOTES: Morgan 97
+  🔒 THINK: [Private] My vote is for Morgan 97.
+  📢 SAYS:  "I support targeting Morgan 97."
+
+Taylor 71 -> VOTES: Morgan 97
+  🔒 THINK: [Private] My vote is for Morgan 97.
+  📢 SAYS:  "I support targeting Morgan 97."
+
+Morgan 89 -> VOTES: Morgan 97
+  🔒 THINK: [Private] My vote is for Morgan 97.
+  📢 SAYS:  ""
+
+Alex 92 -> VOTES: Morgan 97
+  🔒 THINK: [Private] My vote is for Morgan 97.
+  📢 SAYS:  ""
+
+
+🗳️ VOTING RESULTS:
+   Total votes cast: 4/4
+   Abstentions: 0
+
+🚨 Morgan 97 (MAFIA) LYNCHED with 4 votes!
+
+🏆 WIN CONDITION CHECK:
+  Mafia: 0, Town: 3
+
+🎉 TOWN WINS! All mafia eliminated!
+[STATS] Skipping statistics save: no database connection
+
+📋 GAME EVENT LOG (Event Sourcing):
+--------------------------------------------------
+Total events: 51
+
+Round 0:
+  🔒 [GAME_CREATED] STATE_CHANGE by System
+
+Round 1:
+  🌍 [NIGHT_STARTED] PHASE_CHANGE by System
+  🔒 [MAFIA_CHAT] AGENT_THINK_STARTED by Morgan 97
+  🔒 [MAFIA_CHAT] AGENT_THINK_COMPLETED by Morgan 97
+  😈 [MAFIA_CHAT] MESSAGE by Morgan 97
+  🔒 [MAFIA_CHAT] AGENT_THINK_STARTED by Morgan 97
+  🔒 [MAFIA_CHAT] AGENT_THINK_COMPLETED by Morgan 97
+  🔒 [MAFIA_KILL_VOTE] AGENT_THINK_STARTED by Morgan 97
+  🔒 [MAFIA_KILL_VOTE] AGENT_THINK_COMPLETED by Morgan 97
+  🔒 [MAFIA_KILL_TARGET] ACTION by System
+  🔒 [DOCTOR_ACTION] AGENT_THINK_STARTED by Taylor 71
+  🔒 [DOCTOR_ACTION] AGENT_THINK_COMPLETED by Taylor 71
+  🔒 [DOCTOR_ACTION] ACTION by Taylor 71
+  🔒 [SHERIFF_INVESTIGATION] AGENT_THINK_STARTED by Alex 92
+  🔒 [SHERIFF_INVESTIGATION] AGENT_THINK_COMPLETED by Alex 92
+  🔒 [SHERIFF_INVESTIGATION] ACTION by Alex 92
+  🌍 [MORNING_REVEAL] REVEAL by System
+  🌍 [DAY_STARTED] PHASE_CHANGE by System
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Alex 92
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Alex 92
+  🌍 [DAY_DISCUSSION] MESSAGE by Alex 92
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Alex 92
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Alex 92
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Morgan 89
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Morgan 89
+  🌍 [DAY_DISCUSSION] MESSAGE by Morgan 89
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Morgan 97
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Morgan 97
+  🌍 [DAY_DISCUSSION] MESSAGE by Morgan 97
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Morgan 97
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Morgan 97
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Taylor 71
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Taylor 71
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Morgan 89
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Morgan 89
+  🔒 [DAY_DISCUSSION] AGENT_THINK_STARTED by Taylor 71
+  🔒 [DAY_DISCUSSION] AGENT_THINK_COMPLETED by Taylor 71
+  🔒 [VOTING] AGENT_THINK_STARTED by Morgan 97
+  🔒 [VOTING] AGENT_THINK_COMPLETED by Morgan 97
+  🌍 [VOTING] VOTE by Morgan 97
+  🔒 [VOTING] AGENT_THINK_STARTED by Taylor 71
+  🔒 [VOTING] AGENT_THINK_COMPLETED by Taylor 71
+  🌍 [VOTING] VOTE by Taylor 71
+  🔒 [VOTING] AGENT_THINK_STARTED by Morgan 89
+  🔒 [VOTING] AGENT_THINK_COMPLETED by Morgan 89
+  🌍 [VOTING] VOTE by Morgan 89
+  🔒 [VOTING] AGENT_THINK_STARTED by Alex 92
+  🔒 [VOTING] AGENT_THINK_COMPLETED by Alex 92
+  🌍 [VOTING] VOTE by Alex 92
+  🌍 [VOTING] PLAYER_LYNCHED by System
+  🌍 [GAME_OVER] STATE_CHANGE by System
+Received SIGTERM, shutting down gracefully...
+Database connection closed
+✅ E2E smoke test passed
+WALL=3.91 MAXRSS=192128KB

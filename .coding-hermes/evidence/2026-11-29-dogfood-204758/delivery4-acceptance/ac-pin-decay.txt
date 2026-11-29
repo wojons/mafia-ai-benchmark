@@ -1,0 +1,33 @@
+AC-pin decay check — 2026-11-29 fire 4 (tick mafia-ai-benchmark-dogfood-2026-11-29-20-47-58)
+HEAD db198e35, live stack :3004, captured 22:26Z
+
+== DF-MAFIA-AI-BENCHMARK-056 (pending, filed by delivery 1)
+anchor apps/cli/src/runs-format.ts:114
+  38:  startedAt?: string | null;
+  102: * startedAt, so createdAt stands in — the same fallback the server's
+  114:    started_at: game.startedAt ?? game.createdAt ?? null,
+anchor specs/api-specs.md:186/:213
+  186:      "startedAt": "2026-08-25T16:27:50.100Z",
+  213: - `createdAt`/`startedAt`/`endedAt` are ISO-8601 strings, not epoch millis.
+live criterion (newest ENDED row, not the row delivery 2 used — that was the same id; still live):
+  GET /api/v1/games?status=ENDED&limit=1
+  {"id":"1a85839a-29d9-4f5d-8152-e41fbf964a20","status":"ENDED","players":10,
+   "createdAt":"2026-11-29T21:09:48.657Z","startedAt":null,
+   "endedAt":"2026-11-29T21:12:31.939Z","winner":"TOWN","duration":163260,
+   "config":{"numPlayers":10,"engineType":"legacy","winner":"TOWN"}}
+  -> PIN HOLDS (startedAt null on an ENDED row; duration present on the list).
+
+== MAF-GAP-026-R2 (pending, filed by delivery 2)
+anchors apps/server/src/services/stats-collector/index.ts:1679 / :1950
+  1679:    rows.push(`Avg Duration (s),${stats.avgDuration.toFixed(0)}`);
+  1950:    lines.push(`Avg Duration (ms),${report.summary.avgDuration.toFixed(0)}`);
+live criterion:
+  GET /api/v1/benchmark/export?format=csv  -> "# Summary ... Avg Duration (ms),143"
+    (per-game rows carry "Duration (ms)" e.g. 160999 for the same game -> 143 is seconds)
+  GET /api/v1/benchmark/report?format=csv  -> "Avg Duration (s),143"
+  GET /api/v1/stats -> avgDuration 143, totalGames 5151, completedGames 4462,
+    mafiaWins 102, townWins 4360, mockGames 483
+  -> PIN HOLDS (same value, two contradictory labels on two served CSVs).
+
+Both rows keep their original population: the timestamp class reproduces on an ENDED
+row created 2026-11-29 (not a legacy-only artifact), the units class on live summary CSV.
