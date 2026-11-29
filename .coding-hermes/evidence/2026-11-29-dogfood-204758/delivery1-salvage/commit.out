@@ -1,0 +1,11 @@
+gitreins: WARNING: /home/kara/wojons/mafia-ai-benchmark/.gitreins/config.yaml: WARN: defaults.provider: unknown key — this key is ignored
+gitreins: WARNING: /home/kara/wojons/mafia-ai-benchmark/.gitreins/config.yaml: WARN: defaults.api_key_env: unknown key — this key is ignored
+WARN: hook_timeout=300s <= test_timeout=1200s in /home/kara/wojons/mafia-ai-benchmark: the guard would be cut off mid-run and report a fail-open PASS. Raising this run's budget to 1320s — set guards.hook_timeout above guards.test_timeout to fix it at the source.
+Tier 1: DEGRADED PASS (skips: lint=no staged files, tests=no test files match the changed sources (diff mode))  (test mode: diff, no test files matched — diff mode skipped)
+  ✓ secrets — clean (gitleaks + builtin cross-check); scanners: nice=nice -n 10
+  ~ lint — skipped (no staged files)
+  ~ tests — skipped (no test files match the changed sources (diff mode))
+  ✓ lsp
+  guard log: /home/kara/wojons/mafia-ai-benchmark/.gitreins/logs/guard-20261129T212058.797251Z.log
+[main a8056121] dogfood: mafia-ai-benchmark PROMISING-BUT-ROUGH — timestamp contract finding DF-MAFIA-AI-BENCHMARK-056
+ 3 files changed, 5 insertions(+), 1 deletion(-)

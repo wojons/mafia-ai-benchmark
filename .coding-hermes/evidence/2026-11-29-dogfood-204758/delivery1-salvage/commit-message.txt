@@ -1,0 +1,8 @@
+dogfood: mafia-ai-benchmark PROMISING-BUT-ROUGH — timestamp contract finding DF-MAFIA-AI-BENCHMARK-056
+
+Board-only dogfood records and run log. Product probe at c0cbe3c5:
+- live export succeeded and was idempotent (430 events; 0.94s then 0.83s)
+- isolated static-site generation succeeded in 0.40s with no runtime API references
+- integrity report: 5149 total / 4943 ENDED / 206 CANCELLED
+- bunker install leg explicitly SKIPPED: bunker-mvp act=no
+- boardctl baseline remains pre-existing FAIL: board.jsonl line 1 EOF

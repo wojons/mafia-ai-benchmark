@@ -1,0 +1,14 @@
+[2026-11-29 15:59:41] league plan (dry-run):
+[2026-11-29 15:59:41]   config:          /home/kara/wojons/mafia-ai-benchmark/scripts/league-schedule.json
+[2026-11-29 15:59:41]   server:          http://127.0.0.1:9
+[2026-11-29 15:59:41]   models:          openai/qwen3.6-35b-fast, openai/gpt-4o-mini
+[2026-11-29 15:59:41]   numPlayers:      10
+[2026-11-29 15:59:41]   gamesPerRun:     2
+[2026-11-29 15:59:41]   budgetUsdPerRun: 0.80
+[2026-11-29 15:59:41]   dailyCapUsd:     5.00
+[2026-11-29 15:59:41]   pollIntervalS:   30
+[2026-11-29 15:59:41]   pollTimeoutS:    5400
+[2026-11-29 15:59:41]   state dir:       /home/kara/.hermes/cache/scratch/mafia-dogfood-20261129/state
+[2026-11-29 15:59:41]   log file:        /home/kara/.hermes/cache/scratch/mafia-dogfood-20261129/league-dry.log
+[2026-11-29 15:59:41]   POST body:       {"config":{"models":["openai/qwen3.6-35b-fast","openai/gpt-4o-mini"],"games":2,"budgetUsd":0.80,"numPlayers":10}}
+[2026-11-29 15:59:41] dry-run: validation only — no request was made

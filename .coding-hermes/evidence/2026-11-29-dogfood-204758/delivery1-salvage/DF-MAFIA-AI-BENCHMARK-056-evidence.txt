@@ -1,0 +1,15 @@
+Dogfood run mafia-ai-benchmark-dogfood-2026-11-29-20-47-58
+Measured product HEAD: c0cbe3c59ff51a3b16ef9fda168d14849bdd9154
+Live server: http://127.0.0.1:3004, health HTTP 200
+
+Commands and results:
+1. curl -sS 'http://127.0.0.1:3004/api/v1/games?status=ENDED&limit=1'
+   Returned game da4ec94e-abf9-4813-b926-d062f6754631 with createdAt=2026-11-29T17:10:39.998Z, startedAt=null, endedAt=2026-11-29T17:13:59.568Z, duration=198602.
+2. curl -sS 'http://127.0.0.1:3004/api/v1/games/da4ec94e-abf9-4813-b926-d062f6754631'
+   Returned status=ENDED, createdAt=2026-11-29T17:10:39.998Z, startedAt=null, endedAt=2026-11-29T17:13:59.568Z, duration=null; first GAME_STARTED event timestamp=2026-11-29T17:10:41.953Z and GAME_ENDED timestamp=2026-11-29T17:13:58.595Z.
+3. pnpm --filter @mafia/cli dev -- runs export da4ec94e-abf9-4813-b926-d062f6754631 --server http://127.0.0.1:3004 --data-dir /home/kara/.hermes/cache/scratch/mafia-dogfood-20261129/runs
+   First export exited 0 in 0.94s, wrote 430-event JSONL and one index line. Second export exited 0 in 0.83s and reported the file/index unchanged.
+4. git grep / specs/api-specs.md
+   The spec says createdAt/startedAt/endedAt are ISO-8601 strings and its list sample uses a non-null startedAt. It does not state that startedAt and duration are nullable on legacy rows.
+
+The product behavior is not a failed export: runs-format.ts intentionally falls back from null startedAt to createdAt. The finding is the public API/spec contract drift: a consumer following the spec cannot rely on its stated timestamp/duration types or distinguish a missing engine start from createdAt. Fix direction: make the spec explicitly nullable and document the legacy fallback/semantics, or make the API populate startedAt/duration consistently; add a live-shape contract test.
