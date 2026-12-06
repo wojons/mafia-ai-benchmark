@@ -1,0 +1,32 @@
+== docker ==
+act-QA-BUNKER-094-red-attribution-unit-tests-0bf13de9506ca88c1fa2ea93e7b643290961f878cc1db3bbc41eba8e4a455fc5 public.ecr.aws/docker/library/golang:1.26-bookworm 
+mafia-ai-benchmark-web-1 mafia-ai-benchmark-web 80/tcp, 0.0.0.0:5174->5173/tcp, [::]:5174->5173/tcp
+mafia-ai-benchmark-server-1 mafia-ai-benchmark-server 3001/tcp, 0.0.0.0:3004->3000/tcp, [::]:3004->3000/tcp
+langfuse langfuse/langfuse:2 127.0.0.1:3300->3000/tcp
+langfuse-db postgres:16-alpine 5432/tcp
+crier-postgres-1 postgres:16-alpine 0.0.0.0:15437->5432/tcp, [::]:15437->5432/tcp
+canopy-pg postgres:16-alpine 0.0.0.0:5437->5432/tcp, [::]:5437->5432/tcp
+svc-postgres-exporter prometheuscommunity/postgres-exporter:v0.16.0 
+== health ==
+{"status":"healthy","timestamp":"2026-12-06T22:43:12.330Z","uptime":86181.769396477,"memory":{"rss":138956800,"heapTotal":92852224,"heapUsed":66476056,"external":7810127,"arrayBuffers":4963958},"checks":{"db_write":{"ok":true},"legacy_adapter":{"ok":true}}}
+== test:counts --check ==
+[server] Tests  775 passed | 19 skipped (794)
+note: @mafia/shared summary reports no "skipped" token — derived skipped=0 from total-passed-failed-todo (426-426-0-0)
+[shared] Tests  426 passed (426)
+[cli] Tests  202 passed | 1 skipped (203)
+note: @mafia/web summary reports no "skipped" token — derived skipped=0 from total-passed-failed-todo (104-104-0-0)
+[web] Tests  104 passed (104)
+--check: README is STALE at 12 site(s):
+  - hero feature bullet: **🧪 1508 Tests**: Comprehensive test coverage (426 shared, 786 server, 192 CLI, 104 web)  ->  **🧪 1527 Tests**: Comprehensive test coverage (426 shared, 794 server, 203 CLI, 104 web)
+  - Server Commands table: Verify server tests (786)  ->  Verify server tests (794)
+  - Root Commands — server: # Server tests (786)  ->  # Server tests (794)
+  - Root Commands — CLI: # CLI tests (192)  ->  # CLI tests (203)
+  - Running Tests — server: # Server (786 tests)  ->  # Server (794 tests)
+  - Running Tests — CLI: # CLI (192 tests)  ->  # CLI (203 tests)
+  - Test Coverage — collected counts: **Test Coverage**: 1508 tests (426 shared, 786 server, 192 CLI, 104 web)  ->  **Test Coverage**: 1527 tests (426 shared, 794 server, 203 CLI, 104 web)
+  - Test Coverage — passed/skipped split: **1488 passing, 20 skipped**  ->  **1507 passing, 20 skipped**
+  - suite summary block — server: server  Tests  767 passed | 19 skipped (786)  ->  server  Tests  775 passed | 19 skipped (794)
+  - suite summary block — cli: cli     Tests  191 passed | 1 skipped (192)  ->  cli     Tests  202 passed | 1 skipped (203)
+  - passing arithmetic sentence: so the passing figure is `426 + 767 + 191 + 104 = 1488` out of `426 + 786 + 192 + 104 = 1508` collected, with the remaining 20 skipped.  ->  so the passing figure is `426 + 775 + 202 + 104 = 1507` out of `426 + 794 + 203 + 104 = 1527` collected, with the remaining 20 skipped.
+  - Status line: ✅ 1488 of 1508 Tests passing (20 skipped; 426 shared, 786 server, 192 CLI, 104 web)  ->  ✅ 1507 of 1527 Tests passing (20 skipped; 426 shared, 794 server, 203 CLI, 104 web)
+rc=1

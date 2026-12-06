@@ -1,0 +1,18 @@
+### ARM: runs export 6ce937bb (full id) --data-dir scratch
+✅ Run file written: /home/kara/.hermes/stand-in/readme/mafia-ai-benchmark/fire-2026-12-06-22-37-45/runs-probe/6ce937bb-a361-463e-91f9-c269b930c061.jsonl (166 events)
+✅ Index line appended: /home/kara/.hermes/stand-in/readme/mafia-ai-benchmark/fire-2026-12-06-22-37-45/runs-probe/6ce937bb-a361-463e-91f9-c269b930c061.jsonl
+rc=0
+--- corpus:
+total 120
+drwxrwxr-x 2 kara kara   4096 Dec  6 17:50 .
+drwxrwxr-x 4 kara kara   4096 Dec  6 17:50 ..
+-rw-rw-r-- 1 kara kara 109286 Dec  6 17:50 6ce937bb-a361-463e-91f9-c269b930c061.jsonl
+-rw-rw-r-- 1 kara kara   1516 Dec  6 17:50 index.jsonl
+   167 /home/kara/.hermes/stand-in/readme/mafia-ai-benchmark/fire-2026-12-06-22-37-45/runs-probe/6ce937bb-a361-463e-91f9-c269b930c061.jsonl
+     1 /home/kara/.hermes/stand-in/readme/mafia-ai-benchmark/fire-2026-12-06-22-37-45/runs-probe/index.jsonl
+   168 total
+
+### ARM: re-export (idempotency)
+✓ Run file unchanged (already exported): /home/kara/.hermes/stand-in/readme/mafia-ai-benchmark/fire-2026-12-06-22-37-45/runs-probe/6ce937bb-a361-463e-91f9-c269b930c061.jsonl (166 events)
+✓ Index already contains this game (no duplicate added)
+rc=0

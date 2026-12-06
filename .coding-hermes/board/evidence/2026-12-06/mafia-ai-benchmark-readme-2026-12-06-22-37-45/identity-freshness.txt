@@ -1,0 +1,59 @@
+== identity ==
+1506e0ed1df00eb952d85f7f39328fbe35d81837
+1506e0ed1df00eb952d85f7f39328fbe35d81837
+== README last moved ==
+eb608b5f 2026-11-25T18:16:51-05:00 board: tick 2026-11-25-22-30-00 — wave MAF-L1-FM-003 + MAF-L3-FM-001 merged+pushed (6e38e71), GAP-076 closed w/ judge 3fbab782, follow-ups filed
+== tags ==
+v1.4.0
+v1.3.0
+v1.2.0
+v1.1.0
+v1.0.0
+== releases ==
+Release v1.4.0	Latest	v1.4.0	2026-11-26T11:54:55Z
+Release v1.3.0		v1.3.0	2026-11-17T00:29:52Z
+Release v1.2.0		v1.2.0	2026-11-01T13:23:23Z
+v1.1.0 — trust repairs: declared winner population, live stale-game sweep, per-role stats		v1.1.0	2026-10-23T21:53:02Z
+Release v1.0.0		v1.0.0	2026-09-29T13:09:17Z
+== commits touching README since last sweep 5330f4f ==
+eb608b5f 2026-11-25T18:16:51-05:00 board: tick 2026-11-25-22-30-00 — wave MAF-L1-FM-003 + MAF-L3-FM-001 merged+pushed (6e38e71), GAP-076 closed w/ judge 3fbab782, follow-ups filed
+2bf522e5 2026-11-25T04:55:07-05:00 fix(stats): normalize [object Object] usage identities in agentStats aggregation (DF-MAFIA-AI-BENCHMARK-22-R3)
+85815962 2026-11-25T03:00:49-05:00 merge: MAF-LAYER-4 — static benchmark site (run index, per-run replays, sortable leaderboard); layer 4/4
+685944b1 2026-11-25T02:55:21-05:00 feat: static benchmark site — run index, per-run replays, model leaderboard (MAF-LAYER-4)
+e53f7cbb 2026-11-25T02:51:59-05:00 docs: document the mafiactl runs corpus (data/runs) — commands, layout, idempotency. Addresses DOC-024.
+2deb592a 2026-11-24T22:24:42-05:00 feat: corpus integrity gate — attribution enforcement + token rollups + integrity-report (MAF-INIT-001)
+ad73358b 2026-11-24T15:51:07-05:00 docs: sync README test counts after MAF-LAYER-2 metrics suite (32 new cli tests, 1387 passing / 20 skipped)
+69949fb6 2026-11-23T11:13:06-05:00 docs: sync README test counts after MAF-LAYER-1 (20 new cli tests)
+b3f7b460 2026-11-20T22:21:01-05:00 fix(DF-MAFIA-AI-BENCHMARK-53): flag corrupt IN_PROGRESS rows on read, exclude from activeGames, document DB write convention
+9be98fe9 2026-11-20T20:59:19-05:00 docs: sync README test counts after DF-41-R3 + DF-52 merges
+== commits since README last moved ==
+c8bc9a3b 2026-11-26T08:36:57-05:00 test(server): harden OBS-006 orphan-detector arm windows (MAF-L1-FM-006)
+
+ .../__tests__/observability/metrics-tier2.test.ts  | 39 +++++++++++++++-------
+ 1 file changed, 27 insertions(+), 12 deletions(-)
+8808aa10 2026-11-26T06:42:56-05:00 release: promote 1.4.0 across manifests and changelog
+
+ CHANGELOG.md                 | 4 ++++
+ VERSION                      | 2 +-
+ apps/cli/package.json        | 2 +-
+ apps/server/package.json     | 2 +-
+ apps/web/package.json        | 2 +-
+ package.json                 | 2 +-
+ packages/shared/package.json | 2 +-
+ 7 files changed, 10 insertions(+), 6 deletions(-)
+318e7202 2026-11-26T06:32:23-05:00 docs(release): fill v1.4.0 changelog notes
+
+ CHANGELOG.md | 91 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+c19a7c45 2026-11-26T03:26:36-05:00 releng: v1.4.0 readiness sweep — no cut; held on prep then authorization
+
+ docs/releases/v1.4.0-readiness.md | 247 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 247 insertions(+)
+96f4d5ee 2026-11-25T21:54:21-05:00 feat(league): regen site from full mixed corpus (27 fully-provenanced >= 20 gate) + re-derivability evidence (MAF-INIT-002)
+
+ docs/ops/league-weekly-2026-11-25.md               |   50 +
+ scripts/generate_site.py                           |    4 +-
+ site/REDERIVATION.md                               |   81 +
+ site/_data/aggregate.jsonl                         |    6 +-
+ site/index.html                                    | 4601 +++++++++++++++++++-
+ site/leaderboard.html                              |    8 +-

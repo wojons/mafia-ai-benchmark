@@ -1,0 +1,37 @@
+== structure census ==
+file=README.md bytes=26323 lines=581
+
+== H2 vs Contents ==
+h2_total=16 contents_bullets=0
+h2_without_toc=16 [(9, '🖥️ Web Dashboard'), (17, '✨ Features'), (31, '🚀 Quick Start'), (116, '📖 Documentation'), (133, '🎭 Persona System'), (158, '🎛️ Configuration System'), (275, '🎯 Game Flow (Corrected)'), (293, '📁 Commands Guide'), (322, '📦 Run Record Corpus (`mafiactl runs`)'), (407, '🎭 Roles'), (417, '🔧 Development'), (519, '🐛 Bug Fixes Applied'), (550, '🚀 Coming Soon'), (555, '📝 Notes'), (563, '🤝 Contributing'), (571, '📄 License')]
+toc_entries_without_heading=[]
+WARN every heading reports NO-TOC -> treat this census as a parser artifact, not a finding
+
+== documented commands ==
+table_rows=17 distinct=2
+documented_more_than_once={'pnpm': [196, 197, 198, 299, 300, 301, 302, 303, 304, 305, 306, 307, 330, 331, 393, 394]}
+WARN duplication collapsed to ONE key 'pnpm' covering 16 table rows -> missing --cli-name collapsed every cell to its first token. Re-run with --cli-name <cli>; never file this line as a finding
+rc=0
+== link check ==
+readme=README.md local_links=19 external_links=0
+line 20 OK      FLEXIBLE_PLAYER_MODELS.md
+line 20 OK      PERSONALIZED_AI_MODELS.md
+line 33 OK      QUICK_START.md
+line 94 OK      QUICK_START.md
+line 120 OK      README.md
+line 121 OK      QUICK_REFERENCE.md
+line 122 OK      CONFIG_GUIDE.md
+line 123 OK      GAME_MANAGEMENT.md
+line 124 OK      ARCHITECTURE.md
+line 125 OK      PROJECT_READY.md
+line 126 OK      POSTER.md
+line 127 OK      specs/correct-night-flow.md
+line 128 OK      specs/persona-system.md
+line 129 OK      docs/api-reference.md
+line 130 OK      docs/site.md
+line 156 OK      specs/persona-system.md
+line 273 OK      CONFIG_GUIDE.md
+line 291 OK      specs/correct-night-flow.md
+line 579 OK      QUICK_START.md
+local_missing=0 external_non_200=0
+rc=0

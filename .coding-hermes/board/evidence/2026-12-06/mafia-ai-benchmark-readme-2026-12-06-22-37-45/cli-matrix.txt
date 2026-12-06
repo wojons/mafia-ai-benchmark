@@ -1,0 +1,225 @@
+== scratch cwd: /home/kara/.hermes/stand-in/readme/mafia-ai-benchmark/fire-2026-12-06-22-37-45/scratch-cli ==
+== tsx: /home/kara/wojons/mafia-ai-benchmark/apps/cli/node_modules/.bin/tsx ==
+tsx v4.23.15
+node v22.22.3
+
+### ARM: config show (no config in cwd)
+
+⚙️  Configuration
+
+No configuration found. Run: mafiactl init
+
+rc=0
+
+### ARM: init --default
+
+✅ Configuration created with defaults!
+
+rc=0
+--- file written:
+{
+  "name": "Mafia Game",
+  "version": "1.0.0",
+  "game": {
+    "numPlayers": 10,
+    "roles": [
+      {
+        "role": "MAFIA",
+        "count": 3
+      },
+      {
+        "role": "DOCTOR",
+        "count": 1
+      },
+      {
+        "role": "SHERIFF",
+        "count": 1
+      },
+      {
+        "role": "VIGILANTE",
+
+### ARM: config show (after init)
+
+⚙️  Configuration
+
+Game Settings:
+  Name:              Mafia Game
+  Players:           10
+  Night Duration:    60
+  Day Duration:      120
+  Voting Duration:   30
+
+LLM Settings:
+  Provider:          openai
+  Model:             openai/gpt-4o-mini
+  Temperature:       0.7
+
+Visualization:
+  3D Mode:           false
+  Voice:             false
+
+rc=0
+
+### ARM: config set numPlayers 8
+
+Setting numPlayers = 8
+
+✓ Configuration updated — numPlayers = 8
+
+rc=0
+
+### ARM: config show (round-trip check)
+
+⚙️  Configuration
+
+Game Settings:
+  Name:              Mafia Game
+  Players:           8
+  Night Duration:    60
+  Day Duration:      120
+  Voting Duration:   30
+
+LLM Settings:
+  Provider:          openai
+  Model:             openai/gpt-4o-mini
+  Temperature:       0.7
+
+Visualization:
+  3D Mode:           false
+  Voice:             false
+
+rc=0
+
+### ARM: config set boguskey 5 (must reject)
+
+❌ Fatal error: Unsupported configuration key "boguskey". Valid keys: name, numPlayers, nightDuration, dayDuration, votingDuration, llmProvider, llmModel, temperature, enable3D, enableVoice
+rc=1
+
+### ARM: config reset (non-TTY, no --force; README promises exit 130, no write)
+
+⚠️  This will reset all configuration to defaults.
+
+? Continue? (y/N) [18D[18C
+rc=0
+--- file after reset attempt:
+{
+  "name": "Mafia Game",
+  "version": "1.0.0",
+  "game": {
+    "numPlayers": 8,
+
+### ARM: config reset --force
+✓ Configuration reset to defaults
+
+rc=0
+--- file after --force:
+{
+  "numPlayers": 10,
+  "llmProvider": "openai",
+  "llmModel": "openai/gpt-4o-mini",
+  "nightDuration": 60,
+  "dayDuration": 120,
+  "votingDuration": 30
+}
+### ARM: game:run --help
+Usage: mafiactl run-game [options]
+
+Run a Mafia game with AI agents
+
+Options:
+  -c, --config <path>  Configuration file path (default: "./mafia.config.json")
+  --players <n>        Number of players (default: "10")
+  --provider <name>    LLM provider (default: "openai")
+  --model <name>       LLM model (default: "openai/gpt-4o-mini")
+  --auto               Run without confirmation (default: false)
+  --yes                Skip confirmation prompt (alias for --auto) (default:
+                       false)
+  --watch              Watch game in real-time (default: false)
+  --server <url>       Server base URL (default: http://localhost:3004)
+  -h, --help           display help for command
+rc=0
+
+### ARM: stats (live server :3004)
+
+📊 Mafia AI Benchmark Statistics
+
+📡 Fetching statistics from http://localhost:3004/api/v1/stats...
+📈 Game Statistics:
+  Total Games:       5235
+  Active Games:      0
+  Completed Games:   4546
+  Mafia Wins:        118
+  Town Wins:         4428
+  Avg Duration:      2m 25s
+  Mafia Win Rate:    2.6%
+  Town Win Rate:     97.4%
+
+🤖 Model Performance (Top 5):
+  Provider/Model          Games  Win Rate  Avg Tokens  Avg Cost
+  ─────────────────────────────────────────────────────────────────
+   1 openai/gpt-4o-mini        4538     85.0%      75.7K  $  0.01
+   2 CUSTOM/openai              208      0.0%     810.2K  $  0.16
+   3 openai/qwen3.6-35b-fast    140     96.4%      19.7K  $  0.00
+   4 openai/gpt-4o               99     78.8%       0.9K  $  0.00
+   5 CUSTOM/qwen3.6-35b-fast      2     50.0%      18.8K  $  0.01
+
+
+rc=0
+
+### ARM: list-games (live server)
+
+📋 Recent Games
+
+📡 Fetching games from http://localhost:3004/api/v1/games?limit=10...
+  ID                    Status          Players  Created
+  ────────────────────────────────────────────────────────────────────────────────
+  6ce937bb-a361-463e-9 ENDED         10      2026-12-06T21:11:30.601Z
+  45e1386b-f785-4cb8-b ENDED         10      2026-12-06T21:07:02.187Z
+  219fa336-9ed3-429d-8 ENDED         10      2026-12-06T17:11:05.229Z
+  1cd338e7-aece-4890-8 ENDED         10      2026-12-06T17:07:02.546Z
+  1d07494d-7b81-4d29-8 ENDED         10      2026-12-06T13:11:35.976Z
+  cdf21b01-418d-437d-8 ENDED         10      2026-12-06T13:07:02.018Z
+  5cb687ad-d995-4dc7-b ENDED         10      2026-12-06T09:10:36.372Z
+  7507f55f-6f8e-4440-8 ENDED         10      2026-12-06T09:07:01.265Z
+  46f76681-cf89-4b62-9 ENDED         10      2026-12-06T05:10:54.729Z
+  ab54537c-0f5b-42ac-b ENDED         10      2026-12-06T05:07:02.798Z
+
+Total: 10 games
+
+rc=0
+
+### ARM: benchmark accumulated report (live server)
+
+🏁 Mafia AI Benchmark Suite
+
+📡 Fetching benchmark report from http://localhost:3004/api/v1/benchmark/report...
+
+✅ Benchmark Report
+
+Summary:
+  Total Games:      5235
+  Completed Games:  4546
+  Active Games:     0
+  Avg Time/Game:    2m 25s
+
+📊 Results by Model:
+  Model                  Games  Wins  Losses  Win Rate  Avg Tokens  Avg Cost
+  ───────────────────────────────────────────────────────────────────────────
+  openai/gpt-4o-mini    4538   3857     681      85.0%        75.7K  $   0.01
+  openai/qwen3.6-35b-fast   140    135       5      96.4%        19.7K  $   0.00
+  openai/gpt-4o           99     78      21      78.8%         0.9K  $   0.00
+  OPENAI/gpt-4o            1      1       0     100.0%        10.3K  $   0.00
+
+🔒 Unattributed legacy usage (not comparable — excluded from rankings):
+  CUSTOM/openai              208 games     0.0%      810.2K tok/game  $  0.16/game
+  CUSTOM/qwen3.6-35b-fast      2 games    50.0%       18.8K tok/game  $  0.01/game
+  CUSTOM/gpt-4o-mini           1 games   100.0%       17.7K tok/game  $  0.00/game
+
+
+🏆 Winner: OPENAI/gpt-4o (100.0% win rate, 1 games)
+
+💡 Recommendations:
+  • Best win rate: openai/qwen3.6-35b-fast (96.4%)
+  • Best value: openai/qwen3.6-35b-fast (win rate per dollar)
+
+rc=0

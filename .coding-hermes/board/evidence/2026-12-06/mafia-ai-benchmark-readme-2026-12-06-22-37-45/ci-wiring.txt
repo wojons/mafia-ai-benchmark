@@ -1,0 +1,21 @@
+== CI wiring of test:counts ==
+NOT WIRED in CI
+== CHANGELOG head ==
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+---
+
+## [Unreleased]
+
+---
+
+== tag v1.4.0 points at ==
+8e807ad8e9170ac515048741281f6983be669059
+v1.4.0 is ancestor of HEAD
+== README blob id at tip vs v1.4.0 ==
+19854d326ad808523d5618f7d5407b4628112a71
+19854d326ad808523d5618f7d5407b4628112a71
