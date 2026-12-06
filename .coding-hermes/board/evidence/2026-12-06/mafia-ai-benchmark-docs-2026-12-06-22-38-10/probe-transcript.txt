@@ -1,0 +1,402 @@
+# probe transcript 2026-12-06T17:49:42-05:00 tip=6a49b460ee9ce6d9cf61cb967a6b6f2ef51dc313
+$ node apps/cli/dist/index.js --help
+Usage: mafiactl [options] [command]
+
+Mafia AI Benchmark CLI - Manage games, agents, and benchmarks
+
+Options:
+  -V, --version                   output the version number
+  --verbose                       Enable verbose logging
+  --config <path>                 Config file path (default:
+                                  "./mafia.config.json")
+  -h, --help                      display help for command
+
+Commands:
+  init [options]                  Initialize Mafia AI Benchmark configuration
+  run-game [options]              Run a Mafia game with AI agents
+  watch-game [options] <game-id>  Watch a game in real-time
+  list-games [options]            List recent and active games
+  config                          View and modify configuration
+  stats [options]                 Display game and model statistics
+  benchmark [options]             Show the accumulated benchmark report, or run
+                                  a fresh benchmark
+  runs                            Per-run JSONL run-record corpus (export,
+                                  backfill)
+  metrics                         Per-run metrics derivation + per-model
+                                  aggregation (MAF-LAYER-2)
+  league                          Scheduled mixed-model league play
+                                  (MAF-LAYER-3)
+  integrity-report [options]      Corpus integrity counts (total, ENDED,
+                                  CANCELLED, single/mixed/unattributed,
+                                  with-cost) read directly from a SQLite game
+                                  DB (MAF-INIT-001)
+
+📚 Examples:
+  $ mafiactl init                    # Initialize configuration
+  $ mafiactl run-game                # Run a game
+  $ mafiactl watch-game <game-id>    # Watch a game in real-time
+  $ mafiactl list-games              # List recent games
+  $ mafiactl config show             # Show current configuration
+  $ mafiactl stats                   # Show statistics
+  $ mafiactl benchmark --quick    # Show accumulated benchmark report
+  $ mafiactl benchmark --games 2 --models openai/gpt-4o-mini,openai/gpt-4o
+  $ mafiactl benchmark export        # Export benchmark data
+  $ mafiactl runs export <game-id>   # Export one ENDED game as a JSONL run file
+  $ mafiactl runs backfill           # Export every ENDED game as run files
+  $ mafiactl metrics derive data/runs  # Derive one metrics.jsonl per run (MAF-LAYER-2)
+  $ mafiactl metrics aggregate         # Print the per-model metrics table
+  $ mafiactl league start --models openai/gpt-4o-mini,openai/gpt-4o --budget 1.00 --poll
+  $ mafiactl league status <league-id> # League status, spend cap, per-game provenance
+  $ mafiactl integrity-report --db data/mafia.db --json  # Corpus integrity counts (MAF-INIT-001)
+
+🔗 Links:
+  Docs:  https://github.com/wojons/mafia-ai-benchmark
+  Issues: https://github.com/wojons/mafia-ai-benchmark/issues
+
+rc=0
+---
+$ node apps/cli/dist/index.js integrity-report --help
+Usage: mafiactl integrity-report [options]
+
+Corpus integrity counts (total, ENDED, CANCELLED, single/mixed/unattributed,
+with-cost) read directly from a SQLite game DB (MAF-INIT-001)
+
+Options:
+  --db <path>  SQLite game database path (default: data/mafia.db)
+  --json       Emit a single machine-readable JSON line (MAF-LAYER-4 input)
+  -h, --help   display help for command
+rc=0
+---
+$ node apps/cli/dist/index.js league --help
+Usage: mafiactl league [options] [command]
+
+Scheduled mixed-model league play (MAF-LAYER-3)
+
+Options:
+  -h, --help                   display help for command
+
+Commands:
+  start [options]              Start a scheduled mixed-model league run
+                               (budget-capped)
+  status [options] <leagueId>  Show one league run: status, spend/cap state,
+                               per-game provenance
+rc=0
+---
+$ node apps/cli/dist/index.js league start --help
+Usage: mafiactl league start [options]
+
+Start a scheduled mixed-model league run (budget-capped)
+
+Options:
+  --models <models>    Comma-separated model specs (provider/model), at least 2
+  --budget <usd>       Hard spend cap in USD (required)
+  --games <n>          Number of league games/rounds (default: 2)
+  --num-players <n>    Players per game, 5-50 (default: 10)
+  --seat-seed <n>      Shuffle seed for reproducible seat maps
+  --poll               Poll the run to its terminal status after starting
+  --timeout <minutes>  Max minutes to wait with --poll (default: 30; 0 =
+                       forever)
+  --json               Output as JSON
+  --server <url>       Server base URL (default: http://localhost:3004)
+  -h, --help           display help for command
+rc=0
+---
+$ node apps/cli/dist/index.js league status --help
+Usage: mafiactl league status [options] <leagueId>
+
+Show one league run: status, spend/cap state, per-game provenance
+
+Arguments:
+  leagueId        League run id
+
+Options:
+  --json          Output as JSON
+  --server <url>  Server base URL (default: http://localhost:3004)
+  -h, --help      display help for command
+rc=0
+---
+$ node apps/cli/dist/index.js metrics --help
+Usage: mafiactl metrics [options] [command]
+
+Per-run metrics derivation + per-model aggregation (MAF-LAYER-2)
+
+Options:
+  -h, --help                         display help for command
+
+Commands:
+  derive [options] <runs-dir>        Derive one metrics file (metrics.jsonl)
+                                     per run from real event sequences
+                                     (tokens/cost_usd stay null — the corpus
+                                     records none)
+  aggregate [options] [metrics-dir]  Aggregate derived metrics files into the
+                                     per-model table
+rc=0
+---
+$ node apps/cli/dist/index.js metrics derive --help
+Usage: mafiactl metrics derive [options] <runs-dir>
+
+Derive one metrics file (metrics.jsonl) per run from real event sequences
+(tokens/cost_usd stay null — the corpus records none)
+
+Arguments:
+  runs-dir     Directory of MAF-LAYER-1 run files (*.jsonl; index.jsonl is
+               skipped)
+
+Options:
+  --out <dir>  Metrics output directory (default: data/metrics)
+  -h, --help   display help for command
+rc=0
+---
+$ node apps/cli/dist/index.js metrics aggregate --help
+Usage: mafiactl metrics aggregate [options] [metrics-dir]
+
+Aggregate derived metrics files into the per-model table
+
+Arguments:
+  metrics-dir   Directory containing derived metrics files (default:
+                data/metrics) (default: "data/metrics")
+
+Options:
+  --out <file>  Also write the aggregate as JSONL (one model row per line) to
+                this path
+  -h, --help    display help for command
+rc=0
+---
+$ node apps/cli/dist/index.js runs --help
+Usage: mafiactl runs [options] [command]
+
+Per-run JSONL run-record corpus (export, backfill)
+
+Options:
+  -h, --help                 display help for command
+
+Commands:
+  export [options] <gameId>  Export one ENDED game as a JSONL run file plus an
+                             index line
+  backfill [options]         Export every ENDED game the server reports as run
+                             files
+rc=0
+---
+$ node apps/cli/dist/index.js benchmark --help
+Usage: mafiactl benchmark [options] [command]
+
+Show the accumulated benchmark report, or run a fresh benchmark
+
+Options:
+  --quick              Show the accumulated benchmark report (default behavior)
+                       (default: false)
+  --export <path>      Export results to file
+  --json               Output results as JSON
+  --server <url>       Server base URL (default: http://localhost:3004)
+  --timeout <minutes>  Max minutes to wait for a fresh run (default: 30; 0 =
+                       wait indefinitely)
+  -g, --games <n>      Run N fresh benchmark games (requires server POST
+                       /api/v1/benchmark)
+  --models <models>    Comma-separated models to benchmark (default:
+                       openai/gpt-4o-mini,openai/gpt-4o)
+  --parallel           Accepted for backward compatibility (server runs games
+                       asynchronously); ignored
+  -h, --help           display help for command
+
+Commands:
+  export [options]     Export benchmark report data as JSON or CSV
+rc=0
+---
+$ node apps/cli/dist/index.js benchmark export --help
+Usage: mafiactl benchmark export [options]
+
+Export benchmark report data as JSON or CSV
+
+Options:
+  -f, --format <format>  Output format: json or csv (default: "json")
+  -g, --games <n>        Number of games to include (default: 50)
+  -o, --output <file>    Write output to file instead of stdout
+  --server <url>         Server base URL (default: http://localhost:3004)
+  -h, --help             display help for command
+rc=0
+---
+$ node apps/cli/dist/index.js --version
+1.4.0
+rc=0
+---
+$ git grep -n -- 'integrity-report' -- reader-corpus
+rc=1
+---
+$ git grep -n -- 'mafiactl league' -- reader-corpus
+rc=1
+---
+$ git grep -n -- 'league start' -- reader-corpus
+rc=1
+---
+$ git grep -n -- 'league status' -- reader-corpus
+docs/ops/league-operations.md:158:- `GET /api/v1/league` → `{"success": true, "data": [ <league status>... ]}`.
+rc=0
+---
+$ git grep -n -- 'metrics derive' -- reader-corpus
+CHANGELOG.md:16:the CLI now emits a per-run JSONL run-record corpus, a metrics deriver and
+CHANGELOG.md:66:- League: metrics deriver + per-model aggregator over the run records
+README.md:325:records — the dataset downstream consumers (the metrics deriver and the
+docs/ops/league-weekly-2026-11-25.md:69:`data/runs/*.jsonl` via `mafiactl metrics derive` + `metrics aggregate`
+docs/site.md:40:   derived by invoking the real mafiactl CLI (`metrics derive`) — the site
+rc=0
+---
+$ git grep -n -- 'metrics aggregate' -- reader-corpus
+docs/ops/league-weekly-2026-11-25.md:69:`data/runs/*.jsonl` via `mafiactl metrics derive` + `metrics aggregate`
+docs/site.md:41:   never invents metrics. Aggregation (`metrics aggregate`) also runs through
+rc=0
+---
+$ git grep -n -- 'metrics.jsonl' -- reader-corpus
+rc=1
+---
+$ git grep -n -- 'runs backfill' -- reader-corpus
+CHANGELOG.md:41:- **MAF-L1-FM-001 (P3, pending)** — runs backfill aborts the entire backfill
+QUICK_START.md:206:| `pnpm --filter @mafia/cli dev -- runs backfill`               | Export every ENDED game to the runs corpus     |
+QUICK_START.md:221:pnpm --filter @mafia/cli dev -- runs backfill
+README.md:307:| `pnpm --filter @mafia/cli dev -- runs backfill` | **Backfill run records** | Export every ENDED game the server reports |
+README.md:331:| `pnpm --filter @mafia/cli dev -- runs backfill` | **Export every game** | Build/refresh the whole corpus from all ENDED games |
+README.md:384:> root (`node apps/cli/dist/index.js runs backfill`) lands in the repo's
+rc=0
+---
+$ git grep -n -- 'runs export' -- reader-corpus
+QUICK_START.md:205:| `pnpm --filter @mafia/cli dev -- runs export <game-id>`       | Export a finished game as a JSONL run record |
+QUICK_START.md:218:pnpm --filter @mafia/cli dev -- runs export <game-id>
+README.md:306:| `pnpm --filter @mafia/cli dev -- runs export <gameId>` | **Export run record** | Dump a completed game to the data/runs corpus (see [Run Record Corpus](#-run-record-corpus-mafiactl-runs)) |
+README.md:330:| `pnpm --filter @mafia/cli dev -- runs export <gameId>` | **Export one game** | Dump a completed game as a JSONL run file + index line |
+docs/ops/league-operations.md:145:   `error`) via `node apps/cli/dist/index.js runs export <gameId> --server
+rc=0
+---
+
+# part 2 2026-12-06T18:02:24-05:00 tip=339c20169d67c8e3c1f3a38ed312283c9b0e2e87
+$ grep route registrations apps/server/src (multiline-aware)
+get('/api/v1'
+get('/api/v1/agents'
+get('/api/v1/agents/stats'
+get('/api/v1/analytics'
+get('/api/v1/benchmark/compare'
+get('/api/v1/benchmark/export'
+get('/api/v1/benchmark/report'
+get('/api/v1/benchmark/:runId'
+get('/api/v1/benchmark/runs'
+get('/api/v1/dashboard'
+get('/api/v1/games'
+get('/api/v1/games/:gameId'
+get('/api/v1/games/:gameId/events'
+get('/api/v1/games/:gameId/replay'
+get('/api/v1/health'
+get('/api/v1/league'
+get('/api/v1/league/:leagueId'
+get('/api/v1/legacy-games'
+get('/api/v1/models'
+get('/api/v1/models/pricing'
+get('/api/v1/stats'
+get('/api/v1/stats/matchups'
+get('/api/v1/stats/models'
+post('/api/v1/agents'
+post('/api/v1/benchmark'
+post('/api/v1/benchmark/:runId/cancel'
+post('/api/v1/games'
+post('/api/v1/league'
+rc=0
+---
+$ grep -c league apps/server/openapi.yaml
+0
+rc=1 (1 = zero matches)
+---
+$ git grep -n /api/v1/league -- specs/api-specs.md docs/api-reference.md
+rc=1 (1 = zero matches)
+---
+$ live probe: curl -s http://localhost:3004/api/v1/league (first 300 bytes)
+{"success":true,"data":[{"leagueId":"617f4d85-295d-4ea2-9108-a5ed8e4b9378","status":"COMPLETED","config":{"models":["openai/qwen3.6-35b-fast","openai/gpt-4o-mini"],"numPlayers":10,"games":2,"budgetUsd":0.8,"seatSeed":942267155},"createdAt":1796591222177,"completedAt":1796591716017,"summary":{"totalG
+rc=0
+---
+$ node scripts/sync-test-counts.mjs --check (repo count gate; tail)
+[cli] Tests  202 passed | 1 skipped (203)
+note: @mafia/web summary reports no "skipped" token — derived skipped=0 from total-passed-failed-todo (104-104-0-0)
+[web] Tests  104 passed (104)
+--check: README is STALE at 12 site(s):
+  - hero feature bullet: **🧪 1508 Tests**: Comprehensive test coverage (426 shared, 786 server, 192 CLI, 104 web)  ->  **🧪 1527 Tests**: Comprehensive test coverage (426 shared, 794 server, 203 CLI, 104 web)
+  - Server Commands table: Verify server tests (786)  ->  Verify server tests (794)
+  - Root Commands — server: # Server tests (786)  ->  # Server tests (794)
+  - Root Commands — CLI: # CLI tests (192)  ->  # CLI tests (203)
+  - Running Tests — server: # Server (786 tests)  ->  # Server (794 tests)
+  - Running Tests — CLI: # CLI (192 tests)  ->  # CLI (203 tests)
+  - Test Coverage — collected counts: **Test Coverage**: 1508 tests (426 shared, 786 server, 192 CLI, 104 web)  ->  **Test Coverage**: 1527 tests (426 shared, 794 server, 203 CLI, 104 web)
+  - Test Coverage — passed/skipped split: **1488 passing, 20 skipped**  ->  **1507 passing, 20 skipped**
+  - suite summary block — server: server  Tests  767 passed | 19 skipped (786)  ->  server  Tests  775 passed | 19 skipped (794)
+  - suite summary block — cli: cli     Tests  191 passed | 1 skipped (192)  ->  cli     Tests  202 passed | 1 skipped (203)
+  - passing arithmetic sentence: so the passing figure is `426 + 767 + 191 + 104 = 1488` out of `426 + 786 + 192 + 104 = 1508` collected, with the remaining 20 skipped.  ->  so the passing figure is `426 + 775 + 202 + 104 = 1507` out of `426 + 794 + 203 + 104 = 1527` collected, with the remaining 20 skipped.
+  - Status line: ✅ 1488 of 1508 Tests passing (20 skipped; 426 shared, 786 server, 192 CLI, 104 web)  ->  ✅ 1507 of 1527 Tests passing (20 skipped; 426 shared, 794 server, 203 CLI, 104 web)
+rc=0
+---
+$ env census (staged env_census.py)
+derived keys: 15
+DOC ADMIN_AUTH_TOKEN (15 hits) src=['apps/server/src/middleware/auth.ts']
+DOC DB_PATH (5 hits) src=['apps/server/src/db/migrate.ts', 'apps/server/src/index.ts']
+DOC DEFAULT_MODEL (35 hits) src=['apps/server/src/services/legacy-game-adapter.ts']
+UNDOC LEAGUE_CONFIG (0 hits) src=['scripts/league-cron.sh']
+DOC LEAGUE_LOG (1 hits) src=['scripts/league-cron.sh']
+UNDOC LEAGUE_SERVER_URL (0 hits) src=['scripts/league-cron.sh']
+DOC LEAGUE_STATE_DIR (2 hits) src=['scripts/league-cron.sh']
+DOC LOG_LEVEL (10 hits) src=['apps/server/src/utils/logger.ts']
+DOC MAFIA_DB_PATH (1 hits) src=['apps/cli/src/config.ts']
+UNDOC MAFIA_METRICS_DIR (0 hits) src=['apps/cli/src/commands/metrics.ts']
+DOC MAFIA_RUNS_DIR (2 hits) src=['apps/cli/src/commands/runs.ts']
+DOC MAFIA_SERVER_URL (4 hits) src=['apps/cli/src/config.ts']
+DOC METRICS_MODEL_ALLOWLIST (5 hits) src=['apps/server/src/observability/metrics.ts']
+DOC NODE_ENV (1 hits) src=['apps/server/src/index.ts']
+DOC PORT (28 hits) src=['apps/server/src/index.ts']
+
+UNDOCUMENTED: ['LEAGUE_CONFIG', 'LEAGUE_SERVER_URL', 'MAFIA_METRICS_DIR']
+control MAFIA_RUNS_DIR hits: 2
+rc=0
+---
+$ league-cron.sh env knob definitions
+35:LEAGUE_SERVER_URL="${LEAGUE_SERVER_URL:-http://localhost:3004}"
+36:LEAGUE_CONFIG="${LEAGUE_CONFIG:-$REPO_ROOT/scripts/league-schedule.json}"
+37:LEAGUE_STATE_DIR="${LEAGUE_STATE_DIR:-$HOME/.local/state/mafia-league}"
+39:LEAGUE_LOG="${LEAGUE_LOG:-$LEAGUE_STATE_DIR/league-$(date +%F).log}"
+rc=0
+---
+$ git grep LEAGUE_CONFIG / LEAGUE_SERVER_URL / MAFIA_METRICS_DIR over reader corpus
+rc=1 (1 = zero)
+rc=1 (1 = zero)
+rc=1 (1 = zero)
+---
+$ orphan resolution greps (bare substring, reader corpus minus self)
+-- ops/league-operations
+rc=0 (1 = zero inbound)
+-- league-weekly-2026-11-25
+rc=0 (1 = zero inbound)
+-- PERF-MAFIA-5-compare-refresh
+apps/server/src/services/stats-collector/index.ts:291: * docs/performance/PERF-MAFIA-5-compare-refresh.md):
+apps/server/src/services/stats-collector/index.ts:1406:   * docs/performance/PERF-MAFIA-5-compare-refresh.md).
+rc=0 (1 = zero inbound)
+---
+$ doc_link_census + doc_anchor_census summaries
+root: /home/kara/wojons/mafia-ai-benchmark
+markdown files scanned: 102 (excluded: docs/evidence, docs/dogfood, docs/releases, archive, .memory-bank, .coding-hermes, node_modules, site)
+dead relative links: 1
+distinct dead targets: 1
+  resolve by suffix swap [('.md', '.spec.md')]: 0   <- mechanical generator class
+  resolve neither way: 1   <- pages never captured; needs a manifest, not a rewrite
+by top-level path:
+        1  specs
+md files scanned: 172
+dead internal anchors: 3
+  README.md -> #-run-record-corpus-mafiactl-runs   [no heading slugs to '-run-record-corpus-mafiactl-runs']
+  specs/streaming-protocol.md -> #planned-not-implemented   [no heading slugs to 'planned-not-implemented']
+  specs/streaming-protocol.md -> #planned-not-implemented   [no heading slugs to 'planned-not-implemented']
+---
+$ board owner search (parsed JSONL, whole board)
+cli-interface -> ['DOC-1:complete', 'DOC-20:complete']
+integrity-report -> []
+league_config -> []
+league_server_url -> ['MAF-INIT-002A:complete']
+mafia_metrics_dir -> []
+inbound -> []
+/api/v1/league -> ['MAF-INIT-002A:complete']
+openapi -> ['MAF-REV-005:complete', 'DOC-18:complete']
+commands guide -> ['MAF-GAP-066:complete', 'MAF-GAP-070:complete', 'README-8:complete', 'README-10:complete']
+---
+$ existing owners re-verified: README-1-R3 / README-016 (pending, filed 2026-12-06T22:56:26Z by readme lane)
+  gate output above matches their AC numbers (server 794, cli 203, total 1527, passing 1507): premise re-verified, no duplicate filed
