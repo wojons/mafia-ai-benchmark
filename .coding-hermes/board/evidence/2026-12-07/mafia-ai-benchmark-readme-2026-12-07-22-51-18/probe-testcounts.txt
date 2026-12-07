@@ -1,0 +1,23 @@
+### CMD: env | grep -E 'TEST_BASE_URL|MAFIA_LIVE_BENCHMARK' (must be empty)
+(grep rc=1; 1 = unset, good)
+### CMD: node scripts/sync-test-counts.mjs --check
+[server] Tests  775 passed | 19 skipped (794)
+note: @mafia/shared summary reports no "skipped" token — derived skipped=0 from total-passed-failed-todo (426-426-0-0)
+[shared] Tests  426 passed (426)
+[cli] Tests  202 passed | 1 skipped (203)
+note: @mafia/web summary reports no "skipped" token — derived skipped=0 from total-passed-failed-todo (104-104-0-0)
+[web] Tests  104 passed (104)
+--check: README is STALE at 12 site(s):
+  - hero feature bullet: **🧪 1508 Tests**: Comprehensive test coverage (426 shared, 786 server, 192 CLI, 104 web)  ->  **🧪 1527 Tests**: Comprehensive test coverage (426 shared, 794 server, 203 CLI, 104 web)
+  - Server Commands table: Verify server tests (786)  ->  Verify server tests (794)
+  - Root Commands — server: # Server tests (786)  ->  # Server tests (794)
+  - Root Commands — CLI: # CLI tests (192)  ->  # CLI tests (203)
+  - Running Tests — server: # Server (786 tests)  ->  # Server (794 tests)
+  - Running Tests — CLI: # CLI (192 tests)  ->  # CLI (203 tests)
+  - Test Coverage — collected counts: **Test Coverage**: 1508 tests (426 shared, 786 server, 192 CLI, 104 web)  ->  **Test Coverage**: 1527 tests (426 shared, 794 server, 203 CLI, 104 web)
+  - Test Coverage — passed/skipped split: **1488 passing, 20 skipped**  ->  **1507 passing, 20 skipped**
+  - suite summary block — server: server  Tests  767 passed | 19 skipped (786)  ->  server  Tests  775 passed | 19 skipped (794)
+  - suite summary block — cli: cli     Tests  191 passed | 1 skipped (192)  ->  cli     Tests  202 passed | 1 skipped (203)
+  - passing arithmetic sentence: so the passing figure is `426 + 767 + 191 + 104 = 1488` out of `426 + 786 + 192 + 104 = 1508` collected, with the remaining 20 skipped.  ->  so the passing figure is `426 + 775 + 202 + 104 = 1507` out of `426 + 794 + 203 + 104 = 1527` collected, with the remaining 20 skipped.
+  - Status line: ✅ 1488 of 1508 Tests passing (20 skipped; 426 shared, 786 server, 192 CLI, 104 web)  ->  ✅ 1507 of 1527 Tests passing (20 skipped; 426 shared, 794 server, 203 CLI, 104 web)
+### RC: 1

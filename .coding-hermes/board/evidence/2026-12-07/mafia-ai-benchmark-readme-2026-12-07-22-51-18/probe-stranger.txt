@@ -1,0 +1,93 @@
+### CMD: git clone https://github.com/wojons/mafia-ai-benchmark.git
+### RC: 0
+### clone HEAD:
+e2c2b102676bd6f8763ca813d8b427419c7f8ae7
+### README digest:
+076fd78bad321661a67e7b8e20304824d52b3bc6584acfc2cbb34e0f9b14f658  README.md
+### CMD: test -f .env.sample
+.env.sample present
+### CMD: pnpm install
++ sql.js 1.15.1
+
+devDependencies:
++ @eslint/js 10.0.1
++ @types/node 26.6.5
++ @typescript-eslint/eslint-plugin 8.72.0
++ @typescript-eslint/parser 8.72.0
++ dotenv 18.0.9
++ eslint 10.13.0
++ globals 17.13.0
++ prettier 3.9.10
++ turbo 2.11.10
++ typescript 6.0.3
+
+Done in 3.2s using pnpm v11.13.1
+### RC: 0
+### CMD: pnpm build
+@mafia/server:build: [copy-legacy-services] dist/services/legacy-bridge.js
+@mafia/server:build: [copy-legacy-services] dist/services/legacy-usage-collector.js
+@mafia/server:build: [copy-legacy-services] dist/services/server-game-engine.js
+@mafia/web:build: [36mvite v5.4.21 [32mbuilding for production...[36m[39m
+@mafia/web:build: transforming...
+@mafia/web:build: [32m✓[39m 962 modules transformed.
+@mafia/web:build: rendering chunks...
+@mafia/web:build: computing gzip size...
+@mafia/web:build: [2mdist/[22m[32mindex.html                    [39m[1m[2m  0.74 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[35mindex-CzYFuRBY.css     [39m[1m[2m 27.05 kB[22m[1m[22m[2m │ gzip:   5.22 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mindex-DmLQGkaD.js      [39m[1m[2m102.12 kB[22m[1m[22m[2m │ gzip:  29.06 kB[22m[2m │ map:   374.55 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mchart-B5YqfUmr.js      [39m[1m[2m177.10 kB[22m[1m[22m[2m │ gzip:  62.20 kB[22m[2m │ map:   836.93 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mreact-QuSbZ2oj.js      [39m[1m[2m180.57 kB[22m[1m[22m[2m │ gzip:  59.37 kB[22m[2m │ map:   794.03 kB[22m
+@mafia/web:build: [2mdist/[22m[2massets/[22m[36mThreeDViz-Cf-f1upM.js  [39m[1m[2m919.44 kB[22m[1m[22m[2m │ gzip: 254.13 kB[22m[2m │ map: 3,103.84 kB[22m
+@mafia/web:build: [32m✓ built in 6.71s[39m
+
+ Tasks:    4 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    15.888s 
+
+### RC: 0
+### CMD: pnpm --filter @mafia/cli dev -- init --default
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- init --default
+
+✅ Configuration created with defaults!
+
+### RC: 0
+### config file landed where:
+ls: cannot access 'mafia.config.json': No such file or directory
+-rw-rw-r-- 1 kara kara 832 Dec  7 18:05 apps/cli/mafia.config.json
+### CMD: pnpm --filter @mafia/cli run config show
+  Name:              Mafia Game
+  Players:           10
+  Night Duration:    60
+  Day Duration:      120
+  Voting Duration:   30
+
+LLM Settings:
+  Provider:          openai
+  Model:             openai/gpt-4o-mini
+  Temperature:       0.7
+
+Visualization:
+  3D Mode:           false
+  Voice:             false
+
+### RC: 0
+### CMD: config set numPlayers 8 + show (README:222-224 round-trip)
+
+✓ Configuration updated — numPlayers = 8
+
+### RC: 0
+  Players:           8
+### RC: 0
+### CMD: config reset --force (README:259-261)
+$ tsx src/index.ts config reset --force
+✓ Configuration reset to defaults
+
+### RC: 0
+### CMD: built CLI non-TTY reset without --force (README:263-269, README-015 premise)
+
+⚠️  This will reset all configuration to defaults.
+
+? Continue? (y/N) [18D[18C### RC: 130 (README promises 130)
+ls: cannot access 'mafia.config.json': No such file or directory
+## stranger arm done

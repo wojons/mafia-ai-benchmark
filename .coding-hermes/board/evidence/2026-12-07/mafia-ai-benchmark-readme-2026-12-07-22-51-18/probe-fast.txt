@@ -1,0 +1,288 @@
+## identity
+
+### CMD: git rev-parse HEAD
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+e2c2b102676bd6f8763ca813d8b427419c7f8ae7
+### RC: 0
+
+### CMD: git rev-parse origin/main
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+e2c2b102676bd6f8763ca813d8b427419c7f8ae7
+### RC: 0
+
+### CMD(sh): git show HEAD:README.md | sha256sum
+076fd78bad321661a67e7b8e20304824d52b3bc6584acfc2cbb34e0f9b14f658  -
+### RC: 0
+
+### CMD: sha256sum README.md
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+076fd78bad321661a67e7b8e20304824d52b3bc6584acfc2cbb34e0f9b14f658  README.md
+### RC: 0
+
+### CMD: node --version
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+v22.22.3
+### RC: 0
+
+### CMD: pnpm --version
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+11.13.1
+### RC: 0
+
+## arm: release surface
+
+### CMD: git ls-remote --tags origin
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+1c7a26d5dff054152bbcbd9c0b0b0a10f350605e	refs/tags/v1.0.0
+f360b2e583680cff8f2d0e981b9f490360781af6	refs/tags/v1.0.0^{}
+50bc1f34fedae866f75746eb1f0334705cbfb76e	refs/tags/v1.1.0
+a07e5f4b2174634b0b58c86f51b5b8cecb6beb8e	refs/tags/v1.1.0^{}
+2f5ffab484d26d2581d34f0294a489d8380a8654	refs/tags/v1.2.0
+e2c3953748a7807bdffc38e310afeb108ca5b53d	refs/tags/v1.2.0^{}
+ce04d4a46fa214da1b757e05d624ea48c24c5bd8	refs/tags/v1.3.0
+a8cafdbd44b9e5647134da9ea56ca472c51ba298	refs/tags/v1.3.0^{}
+8e807ad8e9170ac515048741281f6983be669059	refs/tags/v1.4.0
+8808aa108cc7e86fe897bcfc2d0f35c43a631bfd	refs/tags/v1.4.0^{}
+### RC: 0
+
+### CMD: gh release view v1.4.0 --json tagName,createdAt,assets
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+{"assets":[],"createdAt":"2026-11-26T11:54:52Z","tagName":"v1.4.0"}
+### RC: 0
+
+### CMD: gh repo view wojons/mafia-ai-benchmark --json isPrivate,defaultBranchRef
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+{"defaultBranchRef":{"name":"main"},"isPrivate":false}
+### RC: 0
+
+## arm: run-game help vs README:167-177
+
+### CMD: pnpm --filter @mafia/cli dev -- run-game --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- run-game --help
+Usage: mafiactl run-game [options]
+
+Run a Mafia game with AI agents
+
+Options:
+  -c, --config <path>  Configuration file path (default: "./mafia.config.json")
+  --players <n>        Number of players (default: "10")
+  --provider <name>    LLM provider (default: "openai")
+  --model <name>       LLM model (default: "openai/gpt-4o-mini")
+  --auto               Run without confirmation (default: false)
+  --yes                Skip confirmation prompt (alias for --auto) (default:
+                       false)
+  --watch              Watch game in real-time (default: false)
+  --server <url>       Server base URL (default: http://localhost:3004)
+  -h, --help           display help for command
+### RC: 0
+
+## arm: game:run script (README:300, README:557) - no-op probe
+
+### CMD(sh): timeout 25 pnpm --filter @mafia/cli game:run </dev/null; echo "inner-rc=$?"
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts run-game
+
+🎮 Mafia AI Benchmark - Run Game
+
+Game Configuration:
+  Players:     10
+  Provider:    openai
+  Model:       openai/gpt-4o-mini
+  Night:       60s
+  Day:         120s
+  Voting:      30s
+
+? Start game with these settings? (Y/n) [40D[40C
+inner-rc=0
+### RC: 0
+
+## arm: benchmark help vs README:62 default models
+
+### CMD: pnpm --filter @mafia/cli dev -- benchmark --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- benchmark --help
+Usage: mafiactl benchmark [options] [command]
+
+Show the accumulated benchmark report, or run a fresh benchmark
+
+Options:
+  --quick              Show the accumulated benchmark report (default behavior)
+                       (default: false)
+  --export <path>      Export results to file
+  --json               Output results as JSON
+  --server <url>       Server base URL (default: http://localhost:3004)
+  --timeout <minutes>  Max minutes to wait for a fresh run (default: 30; 0 =
+                       wait indefinitely)
+  -g, --games <n>      Run N fresh benchmark games (requires server POST
+                       /api/v1/benchmark)
+  --models <models>    Comma-separated models to benchmark (default:
+                       openai/gpt-4o-mini,openai/gpt-4o)
+  --parallel           Accepted for backward compatibility (server runs games
+                       asynchronously); ignored
+  -h, --help           display help for command
+
+Commands:
+  export [options]     Export benchmark report data as JSON or CSV
+### RC: 0
+
+## arm: stats/list-games help (README:302-303)
+
+### CMD: pnpm --filter @mafia/cli stats --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts stats --help
+Usage: mafiactl stats [options]
+
+Display game and model statistics
+
+Options:
+  --json          Output as JSON
+  --games         Show game statistics
+  --models        Show model comparison
+  --verbose       Show detailed statistics
+  --server <url>  Server base URL (default: http://localhost:3004)
+  -h, --help      display help for command
+### RC: 0
+
+### CMD: pnpm --filter @mafia/cli list-games --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts list-games --help
+Usage: mafiactl list-games [options]
+
+List recent and active games
+
+Options:
+  --status <status>  Filter by status (setup, in_progress, ended)
+  --limit <n>        Maximum games to show (default: "10")
+  --json             Output as JSON
+  --server <url>     Server base URL (default: http://localhost:3004)
+  -h, --help         display help for command
+### RC: 0
+
+## arm: runs commands help (README:306-307,330-331)
+
+### CMD: pnpm --filter @mafia/cli dev -- runs --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- runs --help
+Usage: mafiactl runs [options] [command]
+
+Per-run JSONL run-record corpus (export, backfill)
+
+Options:
+  -h, --help                 display help for command
+
+Commands:
+  export [options] <gameId>  Export one ENDED game as a JSONL run file plus an
+                             index line
+  backfill [options]         Export every ENDED game the server reports as run
+                             files
+### RC: 0
+
+### CMD: pnpm --filter @mafia/cli dev -- runs export --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+[WARN] The following settings cannot be set in the global config file ("/home/kara/.config/pnpm/config.yaml") and were ignored: "globalShims". Move them to a project-level pnpm-workspace.yaml. To share these settings across projects, use config dependencies: https://pnpm.io/11.x/config-dependencies
+$ tsx src/index.ts -- runs export --help
+Usage: mafiactl runs export [options] <gameId>
+
+Export one ENDED game as a JSONL run file plus an index line
+
+Arguments:
+  gameId            Game id to export (as shown by list-games)
+
+Options:
+  --data-dir <dir>  Runs output directory (default: data/runs)
+  --server <url>    Server base URL (default: http://localhost:3004)
+  -h, --help        display help for command
+### RC: 0
+
+## arm: pnpm config interception note (README:271,309)
+
+### CMD(sh): pnpm --filter @mafia/cli config show </dev/null; echo inner-rc=$?
+[ERROR] Unknown option: 'recursive'
+For help, run: pnpm help config
+inner-rc=1
+### RC: 0
+
+## arm: anchors
+
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/check-md-anchors.py README.md
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+anchors_checked=2 broken=0
+### RC: 0
+
+## arm: links
+
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-link-check.py /home/kara/wojons/mafia-ai-benchmark
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+readme=README.md local_links=19 external_links=0
+line 20 OK      FLEXIBLE_PLAYER_MODELS.md
+line 20 OK      PERSONALIZED_AI_MODELS.md
+line 33 OK      QUICK_START.md
+line 94 OK      QUICK_START.md
+line 120 OK      README.md
+line 121 OK      QUICK_REFERENCE.md
+line 122 OK      CONFIG_GUIDE.md
+line 123 OK      GAME_MANAGEMENT.md
+line 124 OK      ARCHITECTURE.md
+line 125 OK      PROJECT_READY.md
+line 126 OK      POSTER.md
+line 127 OK      specs/correct-night-flow.md
+line 128 OK      specs/persona-system.md
+line 129 OK      docs/api-reference.md
+line 130 OK      docs/site.md
+line 156 OK      specs/persona-system.md
+line 273 OK      CONFIG_GUIDE.md
+line 291 OK      specs/correct-night-flow.md
+line 579 OK      QUICK_START.md
+local_missing=0 external_non_200=0
+### RC: 0
+
+## arm: structure census
+
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-structure-census.py README.md --cli-name mafiactl
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+file=README.md bytes=26323 lines=581
+
+== H2 vs Contents ==
+h2_total=16 contents_bullets=0
+h2_without_toc=16 [(9, '🖥️ Web Dashboard'), (17, '✨ Features'), (31, '🚀 Quick Start'), (116, '📖 Documentation'), (133, '🎭 Persona System'), (158, '🎛️ Configuration System'), (275, '🎯 Game Flow (Corrected)'), (293, '📁 Commands Guide'), (322, '📦 Run Record Corpus (`mafiactl runs`)'), (407, '🎭 Roles'), (417, '🔧 Development'), (519, '🐛 Bug Fixes Applied'), (550, '🚀 Coming Soon'), (555, '📝 Notes'), (563, '🤝 Contributing'), (571, '📄 License')]
+toc_entries_without_heading=[]
+WARN every heading reports NO-TOC -> treat this census as a parser artifact, not a finding
+
+== documented commands ==
+table_rows=17 distinct=2
+documented_more_than_once={'pnpm': [196, 197, 198, 299, 300, 301, 302, 303, 304, 305, 306, 307, 330, 331, 393, 394]}
+WARN duplication collapsed to ONE key 'pnpm' covering 16 table rows -> missing --cli-name collapsed every cell to its first token. Re-run with --cli-name <cli>; never file this line as a finding
+### RC: 0
+
+## arm: doc-severity census at origin/main
+
+### CMD: python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-readme/scripts/readme-doc-severity-census.py --repo /home/kara/wojons/mafia-ai-benchmark --ref origin/main
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+ref=origin/main board=.coding-hermes/board/tasks.jsonl prefixes=README-,DOC-
+doc rows: 47 (pending: 8)
+by priority: P1=3, P2=5, P3=5, P4=25, P5=9
+by status: complete=39, pending=8
+
+== pending doc rows at P1-P3, below the P4/P5 policy ceiling (must be re-filed) ==
+none
+
+== pending P1-P3 doc rows created before 2026-09-30 (re-triage candidates) ==
+none
+
+NOTE: a row whose finding is that a DOCUMENTED PATH IS BROKEN is a functional defect wearing docs clothing - leave its priority alone or raise it.
+### RC: 0
+
+## arm: test:counts --dry-run existence (README:479)
+
+### CMD: node scripts/sync-test-counts.mjs --help
+### CWD: /home/kara/wojons/mafia-ai-benchmark
+ERROR: unknown argument "--help" — usage: sync-test-counts.mjs [--dry-run|--check]
+### RC: 1
+## producer done
